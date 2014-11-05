@@ -1,0 +1,42 @@
+This page will be your reference for the makings of good, usable plugins. Remember, when making a plugin you are catering to multiple groups: players, server admins, and other plugin developers. You need to craft your plugin so that it suits the needs of all of these groups.
+
+== The purpose of a plugin ==
+Unlikes plugins or mods for other games, plugins for VoxelShaft are highly specialized. '''A plugin should do one thing and one thing only.''' That means that if you want to add a new ore to the game, you need a plugin that implements the ore, a plugin that generates the ore, and one or more plugins that use the ore. You should not combine these things into one single plugin! You can, however, suggest plugin packs for players.
+
+There are multiple reasons for this guideline. One reason is to help with dependencies - if other plugins only need one block or one mechanic, they don't need to depend on an entire pack of blocks and mechanics they don't need. Additionally, plugins can indicate each separate plugin they integrate with as an optional dependency. In effect, you are catering to plugin developers by making your plugin dependency-friendly.
+
+Another reason for this guideline is server maintenance - by making each block/item/mechanic/etc as a separate plugin, they can each have their own separate versioning. Thus, upgrades can happen one at a time as needed without affecting hundreds of other things at once, and can easily be reverted without splicing if there are issues. In effect, you are catering to server admins by separately versioning each of your plugins.
+
+Probably the most important reason, however, is that players can choose exactly which blocks, items, mechanics, etc. they want without having to deal with config files. All they need to do is add and/or remove specific plugins, and satisfy any dependencies. In effect, you are catering to players by making each block/item/mechanic/etc as separate plugins.
+
+Be careful not to fall into meta-traps. For example, say you want to make a plugin that is just a library for other plugins - you should actually split this into multiple plugins instead of making one huge library plugin. This way other plugins only need to depend on the library plugins with the features they need, instead of many plugins depending on multiple monolithic libraries. As always, a plugin should do one thing, and one thing only.
+
+== Dependencies done right ==
+While adding dependencies to your plugin seems like a great idea, you need to be aware of the impact it will have on server admins and players. Both groups will try to go light-weight, and updating with dependencies can be a pain. Thankfully, the dependency system is very flexible and offers you many ways to add dependencies without stressing players and server admins.
+
+=== Required Dependencies ===
+These are dependencies that your plugin simply cannot function without. Maybe it's because your plugin adds more functionality to a block or item, or maybe it's because you would be duplicating existing code without this dependency. Try to keep the number of these dependencies as low as possible.
+
+=== Partially Optional Dependencies ===
+These are dependencies that don't need to be present, but if they are present, your plugin ''must'' interface with them. Maybe it's to resolve a conflict that would happen if your plugin didn't have a talk with the depended plugin, or maybe it's because the other plugin needs to be explicitly told about your plugin. Normally you won't need to use this kind of dependency.
+
+=== Completely Optional Dependencies ===
+These are dependencies which are entirely optional. They do not need to be present. If they are present, the player or server admin gets to decide whether your plugin gets to interact with it or not. They may decide that they want both your pugin and the depended plugin but that they don't want your plugin interacting with the depended plugin. This is the kind of dependency you will use most often.
+
+=== Incompatible Dependencies ===
+This kind of dependency says "I depend upon this plugin not being used". Use it when you know your plugin and another plugin interfere with each other in catastrophic ways and there is not yet a fix (or there never will be). Do ''not'' use this to indicate that you recommend not using the plugins together because of e.g. item duplication issues - let the player decide how broken they want their game to be.
+
+=== Dependency Versioning ===
+Dependencies are per-version of each plugin. Players and server admins can, if they have the patience to, mix and match different versions of plugins to make the dependencies work out. You should take care to pay attention to the versions of the plugins you use in your dependencies, and be aware that plugins change over time. Don't be lazy and just depend on the latest versions always - try to test compatibility and make small workarounds to support older versions of depended plugins. You don't need to go ''too'' far out of your way, though - just enough to give players and server admins some breathing room when adding/removing/updating/downgrading plugins.
+
+=== Dynamic Dependencies ===
+The dependency system is very flexible and designed to make plugin installation as easy as possible. One tool you have to help cater to players and server admins is dynamic dependencies. For example, you can give a list of plugins and say "I need exactly one/two/three" or "I need at least one/two/three", and then let the user choose which plugins to satisfy the requirements. You can specify individual plugins and/or plugin type groups. For example, maybe your plugin can only handle one type of currency, but you can support multiple currency systems (just not at the same time).
+
+== Plugin Type Groups ==
+Plugin Type Groups allow for plugins to depend on a ''kind'' of plugin instead of specific plugins. In effect, a plugin type group is just a special kind of plugin that provides an interface that other plugins implement and/or use. A plugin can specify that it provides a plugin type group, and other plugins can specify that they implement any number of plugin type groups. Then, plugins can depend on a plugin type group instead of a list of plugins and plugin developers don't need to worry about updating their dependency list.
+
+== Muti-Instance Plugins ==
+Plugins don't have to have just one global instance, they can optionally be instantiated multiple times with different settings. This process is mostly handled for you and controlled by players and sever admins - you just need to build your plugin to be able to handle this kind of use and then enable multiple instantiation. You also need to be aware of other plugins which may have multiple instances - if you depend on them you need to be able decide which instance or instances you want to interact with. When adding dependencies you can specify whether a dependency requires multi-instance/single-instance or doesn't care.
+
+== Plugin upgrading/downgrading ==
+You as a plugin developer are responsible for making upgrades and downgrades seamless for players and server admins. Ideally, upgrades and downgrades should be able to happen without stopping the game, though this may not always be possible. When you make a new version of a plugin, that new version is responsible for both upgrading from and downgrading to previous versions. You can either support all previous versions, specific previous versions, or just the most recent previous version. If you choose the latter, multiple upgrades/downgrades may need to happen back-to-back in order to cross large version gaps. Luckily, this choice is flexible and can change with each version.
