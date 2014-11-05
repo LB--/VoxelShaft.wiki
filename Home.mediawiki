@@ -1,0 +1,4 @@
+This VoxelShaft wiki is intended to be used by developers, not by players. To learn how to play the game, look at the documentation for the plugins you have.
+
+== Plugin Development ==
+* [[Plugin Guidelines]]
