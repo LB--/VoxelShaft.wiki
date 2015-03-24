@@ -4,4 +4,4 @@ This VoxelShaft wiki is intended to be used by developers, not by players. To le
 * [[Plugin Guidelines]]
 
 == About the Name ==
-If you think about it, the plugins in VoxelShaft are like Voxels - they're tiny, but they have depth. A shaft is the handle of a tool. What does that tool do? It depends on what voxels you use to assemble the head with, and how you assemble those voxels.
+If you think about it, the plugins in VoxelShaft are like Voxels - they're tiny, but they have depth. A shaft is the handle of a tool. What does that tool do? It depends on what voxels you use to assemble the head with, and ''how'' you assemble those voxels.
